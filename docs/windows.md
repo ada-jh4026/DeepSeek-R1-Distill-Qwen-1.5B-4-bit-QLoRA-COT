@@ -34,6 +34,7 @@ The following CUDA 12.6 PyTorch wheel family targets the existing 566.26 driver 
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install 'setuptools>=68' wheel
 .\.venv\Scripts\python.exe -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cu126
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e . --no-build-isolation

@@ -11,3 +11,5 @@
 9. Use paired question outcomes, multiple training seeds and bootstrap intervals before making strong claims. Internal holdout overlap with upstream model training is unknown. This project does not claim a novel algorithm or state-of-the-art performance.
 
 For a later external benchmark, audit overlap with the source and keep it untouched during tuning. Long-trace generalization is a separate experiment.
+
+Preparation scans the published stream in source order and fills hash-defined split quotas. This is not a globally uniform sample of the source corpus; the scanned prefix and stopping limit affect source/topic coverage. Inspect manifest retention counts before scaling up. If 2,000 eligible training questions cannot be found within the scan limit, start a clearly labeled pilot with smaller quotas in a new data directory.

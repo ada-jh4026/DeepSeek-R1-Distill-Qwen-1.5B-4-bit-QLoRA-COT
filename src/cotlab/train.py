@@ -9,6 +9,14 @@ from .common import append_jsonl, environment, file_hash, load_config, load_mani
 from .data import limit_labels, supervised_count
 
 
+def normalize_gradients(parameters, tokens):
+    if tokens <= 0:
+        raise ValueError("Gradient window must contain supervised tokens")
+    for parameter in parameters:
+        if parameter.grad is not None:
+            parameter.grad.div_(tokens)
+
+
 class IndexedJsonl:
     """Store offsets rather than the whole tokenized dataset in system RAM."""
     def __init__(self, path):
@@ -103,9 +111,7 @@ def main():
                     micro += 1
                     del result, loss, inputs, targets
                     if micro == cfg["gradient_accumulation"] or total == budget:
-                        for p in params:
-                            if p.grad is not None:
-                                p.grad.div_(window_tokens)
+                        normalize_gradients(params, window_tokens)
                         grad_norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
                         progress = total / budget
                         warmup = cfg["warmup_fraction"]

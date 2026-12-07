@@ -32,9 +32,12 @@ python -m cotlab.train --config configs/local.json --policy shortest
 python -m cotlab.evaluate --config configs/local.json --split val --run-name baseline-val
 python -m cotlab.evaluate --config configs/local.json --split val --adapter runs/random-seed42/final --run-name random-val
 python -m cotlab.evaluate --config configs/local.json --split val --adapter runs/shortest-seed42/final --run-name shortest-val
+python -m cotlab.compare runs/baseline-val runs/random-val runs/shortest-val
 ```
 
 Use validation to choose settings. Freeze settings before evaluating `--split test`. The CLI rejects existing output directories; use a fresh run name. There is no automatic model upload, paid compute or automatic deletion.
+
+Run dependency-light checks with `python -m unittest discover -s tests -v` after installing this project. GPU integration remains a separate smoke test. See [validation record](docs/validation.md).
 
 ## Sources and attribution
 
