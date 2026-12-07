@@ -1,6 +1,10 @@
 # Windows / RTX 4060 setup
 
-Use an isolated environment in `E:\DEEPSEEK COT`. The existing Anaconda installation has CPU-only PyTorch; do not overwrite the course environment. The development session could not access WSL, so WSL installation is not assumed.
+Use an isolated environment in `E:\DEEPSEEK COT`. Checking only the default Python is insufficient to establish whether GPU environments exist. Inventory other Conda and virtual environments and test a small CUDA forward/backward operation before deciding to reinstall PyTorch.
+
+An existing CUDA-enabled PyTorch environment may be reusable, but fine-tuning dependencies and compatibility still require separate validation. Avoid changing another project's environment without reviewing the dependency changes. No R1 model has been loaded or trained yet.
+
+The setup below remains an alternative clean installation, not a claim that the computer lacks GPU environments. The development session could not access WSL, so WSL installation is not assumed.
 
 ## 1. Get the source
 
