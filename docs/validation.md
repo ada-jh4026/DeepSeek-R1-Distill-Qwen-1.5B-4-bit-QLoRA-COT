@@ -7,6 +7,8 @@ Development checks on 2026-12-07, Windows / Python 3.11.7:
 - Python source compilation and all CLI help entry points: passed.
 - Read-only environment report: existing torch 2.9.0 is CPU-only; transformers 4.39.2; PEFT, bitsandbytes, datasets and Math-Verify are absent.
 
+Correction: the environment report above describes only the default Python and cannot establish the capabilities of other installed environments. A small CUDA arithmetic check must be distinguished from a model-training smoke test. Private machine inventory belongs in local setup notes rather than public experiment documentation.
+
 Not yet verified:
 
 - Installation of the constrained dependency set in a fresh GPU environment.
